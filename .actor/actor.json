@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "email-reports",
+    "title": "Email Reports for Any Actor (Only New Results, CSV/Excel)",
+    "description": "Email any scraper's results as a clean report with a table and CSV, Excel or JSON attachment. Sends only new results since last time, filters like \"price < 100\", and skips the email when nothing changed. Works after any Actor, no setup needed.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultMemoryMbytes": 512,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}

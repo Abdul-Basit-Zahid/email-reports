@@ -1,0 +1,164 @@
+{
+    "title": "Email Reports",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "to": {
+            "title": "Send to",
+            "type": "string",
+            "description": "Recipient email address(es), comma-separated. With the default Apify mailer, Apify's free plan can only send to your own Apify account email; paid plans up to 20 recipients. Every report is limited to 20 addresses. Send only to people who expect it: no marketing or unsolicited email. Leaving the example address, with no data chosen, shows a preview and sends nothing.",
+            "editor": "textfield",
+            "prefill": "you@example.com"
+        },
+        "reportName": {
+            "title": "Report name",
+            "type": "string",
+            "description": "Shown in the email and used to remember which results were already sent. Use a different name for each separate report.",
+            "editor": "textfield",
+            "default": "Apify results"
+        },
+        "subject": {
+            "title": "Subject",
+            "type": "string",
+            "description": "Optional. Placeholders: {newCount}, {results} (\"result\" or \"results\"), {count}, {reportName}, {date}. Leave empty for \"3 new results: Report name\".",
+            "editor": "textfield"
+        },
+        "datasetId": {
+            "title": "Dataset",
+            "type": "string",
+            "description": "The results to email. When you connect this Actor as an integration, use {{resource.defaultDatasetId}} to report on the run that triggered it.",
+            "editor": "resourcePicker",
+            "resourceType": "dataset",
+            "resourcePermissions": ["READ"]
+        },
+        "onlyNew": {
+            "title": "Only new results",
+            "type": "boolean",
+            "description": "Remember what was already emailed and send only results that weren't in an earlier report. Ideal for scheduled scrapers.",
+            "default": true
+        },
+        "keyFields": {
+            "title": "Fields that identify a result",
+            "type": "array",
+            "description": "Used to recognise a result you've already been sent, for example [\"url\"]. Leave empty to compare whole results (then any change counts as new).",
+            "editor": "stringList",
+            "example": ["url"]
+        },
+        "filters": {
+            "title": "Filters",
+            "type": "array",
+            "description": "Only include results that match all filters. Examples: \"price < 100\", \"rating >= 4.5\", \"title contains laptop\", \"email is not empty\". Nested fields use \"/\", like \"address/city = Paris\".",
+            "editor": "stringList"
+        },
+        "attachment": {
+            "title": "Attachment",
+            "type": "string",
+            "description": "File with all reported results attached to the email.",
+            "editor": "select",
+            "enum": ["csv", "xlsx", "json", "none"],
+            "enumTitles": ["CSV", "Excel (.xlsx)", "JSON", "No attachment"],
+            "default": "csv"
+        },
+        "sendWhenEmpty": {
+            "title": "Send even when there's nothing new",
+            "type": "boolean",
+            "description": "Off: no email (and no charge) when nothing new or matching was found. On: always send, for a daily heartbeat.",
+            "default": false
+        },
+        "columns": {
+            "title": "Columns",
+            "type": "array",
+            "description": "Columns to show and attach, in order. Leave empty to choose automatically for the email and include all fields in the attachment.",
+            "editor": "stringList",
+            "sectionCaption": "Layout"
+        },
+        "maxRowsInEmail": {
+            "title": "Rows shown in the email",
+            "type": "integer",
+            "description": "How many results to show in the email body. The attachment always has all of them.",
+            "minimum": 0,
+            "maximum": 200,
+            "default": 25
+        },
+        "maxItems": {
+            "title": "Max items to read",
+            "type": "integer",
+            "description": "Read at most this many dataset items. 0 means all.",
+            "minimum": 0,
+            "default": 0
+        },
+        "cc": {
+            "title": "CC",
+            "type": "string",
+            "description": "Optional, comma-separated.",
+            "editor": "textfield"
+        },
+        "bcc": {
+            "title": "BCC",
+            "type": "string",
+            "description": "Optional, comma-separated.",
+            "editor": "textfield"
+        },
+        "replyTo": {
+            "title": "Reply-to",
+            "type": "string",
+            "description": "Optional address that replies go to.",
+            "editor": "textfield"
+        },
+        "emailService": {
+            "title": "Send with",
+            "type": "string",
+            "description": "Apify's built-in mailer needs no setup. Your own SMTP server (Gmail with an app password, Outlook, Brevo, Mailgun...) lets you choose the sender address and send to people outside your Apify account.",
+            "editor": "select",
+            "enum": ["apify", "smtp"],
+            "enumTitles": ["Apify mailer (no setup)", "My own SMTP server"],
+            "default": "apify",
+            "sectionCaption": "Sending"
+        },
+        "smtpHost": {
+            "title": "SMTP host",
+            "type": "string",
+            "description": "For example smtp.gmail.com, smtp.office365.com or smtp-relay.brevo.com.",
+            "editor": "textfield"
+        },
+        "smtpPort": {
+            "title": "SMTP port",
+            "type": "integer",
+            "description": "Usually 587 (STARTTLS) or 465 (SSL).",
+            "default": 587
+        },
+        "smtpSecure": {
+            "title": "Use SSL (port 465)",
+            "type": "boolean",
+            "description": "Turn on for port 465. Leave off for 587, which upgrades to TLS automatically.",
+            "default": false
+        },
+        "smtpUser": {
+            "title": "SMTP username",
+            "type": "string",
+            "description": "Usually your email address.",
+            "editor": "textfield"
+        },
+        "smtpPassword": {
+            "title": "SMTP password",
+            "type": "string",
+            "description": "Stored encrypted. For Gmail, create an App Password (Google Account → Security → App passwords).",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "smtpFrom": {
+            "title": "From address",
+            "type": "string",
+            "description": "For example \"Price Alerts <alerts@yourdomain.com>\".",
+            "editor": "textfield"
+        },
+        "items": {
+            "title": "Items (instead of a dataset)",
+            "type": "array",
+            "description": "Optional JSON array of results to email directly, useful from the API or AI agents.",
+            "editor": "json",
+            "sectionCaption": "Advanced"
+        }
+    },
+    "required": ["to"]
+}

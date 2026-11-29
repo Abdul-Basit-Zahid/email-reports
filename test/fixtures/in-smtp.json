@@ -1,0 +1,1 @@
+{"to": "boss@test.local", "reportName": "Cheap gadgets", "datasetId": "scraped-products", "onlyNew": true, "keyFields": ["url"], "filters": ["price < 100", "rating >= 4"], "attachment": "xlsx", "emailService": "smtp", "smtpHost": "127.0.0.1", "smtpPort": 2525, "smtpFrom": "Price Alerts <alerts@test.local>"}

@@ -1,0 +1,26 @@
+{
+    "name": "email-reports",
+    "version": "0.1.0",
+    "description": "Email any Apify dataset as a formatted report with CSV/Excel attachments, filters and only-new-results memory.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node --test \"test/*.test.js\""
+    },
+    "author": "",
+    "license": "ISC",
+    "private": true,
+    "devDependencies": {
+        "mailparser": "^3.15.0",
+        "smtp-server": "^3.21.7"
+    },
+    "dependencies": {
+        "apify": "^3.8.0",
+        "exceljs": "^4.4.0",
+        "nodemailer": "^10.6.1"
+    }
+}

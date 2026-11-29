@@ -1,0 +1,16 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Email report",
+    "properties": {
+        "summary": {
+            "type": "string",
+            "title": "Report summary",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "preview": {
+            "type": "string",
+            "title": "Email preview",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/email-preview.html"
+        }
+    }
+}

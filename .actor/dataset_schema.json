@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "sent": { "type": "boolean", "description": "Whether an email was sent." },
+            "preview": { "type": "boolean", "description": "True for a preview of the example input: nothing was sent or charged." },
+            "reason": { "type": "string", "description": "Why no email was sent, if none was." },
+            "recipients": { "type": "string" },
+            "subject": { "type": "string" },
+            "itemsRead": { "type": "integer" },
+            "itemsMatched": { "type": "integer", "description": "Items that passed the filters." },
+            "itemsReported": { "type": "integer", "description": "Items included in the email." },
+            "onlyNew": { "type": "boolean" },
+            "attachment": { "type": "string" },
+            "via": { "type": "string", "description": "apify/send-mail or smtp." }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Report summary",
+            "transformation": { "fields": ["sent", "recipients", "subject", "itemsRead", "itemsMatched", "itemsReported", "attachment", "via", "reason"] },
+            "display": { "component": "table" }
+        }
+    }
+}
