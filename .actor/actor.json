@@ -2,7 +2,7 @@
     "actorSpecification": 1,
     "name": "email-reports",
     "title": "Email Reports for Any Actor (Only New Results, CSV/Excel)",
-    "description": "Email any scraper's results as a clean report with a table and CSV, Excel or JSON attachment. Sends only new results since last time, filters like \"price < 100\", and skips the email when nothing changed. Works after any Actor, no setup needed.",
+    "description": "Email any scraper's results as a clean report with a table and CSV, Excel or JSON attachment. Sends only new results since last time, filters like \"price < 100\", and skips the email when nothing changed. As an integration it needs one line of setup.",
     "version": "0.1",
     "buildTag": "latest",
     "minMemoryMbytes": 256,
